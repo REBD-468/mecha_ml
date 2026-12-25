@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mecha_ml"
+version = "0.1.0"
+description = "SO-ARM101 x Unity 机甲对战：儿童机器学习教学平台（契约层 / M0）"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []  # 核心契约层零依赖，保证 MockEnv 空流程随处可跑
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+ml = ["torch", "numpy", "lerobot"]      # 真实训练/推理实现（后续里程碑的插件用）
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mecha_ml*"]
+
+[project.scripts]
+mecha-ml = "mecha_ml.cli:main"

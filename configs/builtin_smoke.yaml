@@ -1,0 +1,31 @@
+# 与 builtin_smoke.json 等价的 YAML 形式（需 pip install pyyaml）
+env:
+  name: mock
+  params:
+    max_steps: 60
+    seed: 0
+
+pipeline:
+  name: llm_route
+  params:
+    collect:
+      collector: rollout
+      actor: teleop
+      cfg:
+        episodes: 15
+        max_steps: 60
+        source: teleop
+    buffer:
+      name: memory
+      params: {}
+    train:
+      trainer: bc_stub
+      cfg:
+        epochs: 3
+        out_dir: runs
+    policy:
+      name: random
+      params: {}
+    eval:
+      evaluator: winrate
+      n: 20

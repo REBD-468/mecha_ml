@@ -1,0 +1,14 @@
+[build-system]
+requires = ["scikit-build-core>=0.8", "pybind11>=2.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "cpp_stage_plugin"
+version = "0.1.0"
+description = "mecha_ml C++ 阶段插件模板（pybind11）"
+requires-python = ">=3.10"
+dependencies = ["mecha_ml"]
+
+[tool.scikit-build]
+wheel.packages = ["cpp_stage_plugin"]
+cmake.version = ">=3.18"

@@ -1,0 +1,20 @@
+{
+  "env": { "name": "mock", "params": { "max_steps": 60, "seed": 0 } },
+  "pipeline": {
+    "name": "llm_route",
+    "params": {
+      "manage": {
+        "store": "local", "root": "runs/managed",
+        "dataset_id": "kid_alice", "artifact_id": "alice_bc"
+      },
+      "collect": {
+        "collector": "rollout", "actor": "teleop",
+        "cfg": { "episodes": 40, "max_steps": 60, "source": "teleop" }
+      },
+      "buffer": { "name": "memory", "params": {} },
+      "train": { "trainer": "bc_linear", "cfg": { "epochs": 60, "lr": 0.2, "out_dir": "runs" } },
+      "policy": { "name": "bc_linear", "params": {} },
+      "eval": { "evaluator": "winrate", "n": 40 }
+    }
+  }
+}

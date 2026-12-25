@@ -1,0 +1,23 @@
+{
+  "env": { "name": "mock", "params": { "max_steps": 60, "seed": 0 } },
+  "pipeline": {
+    "name": "llm_route",
+    "params": {
+      "manage": {
+        "store": "local", "root": "runs/managed",
+        "dataset_id": "kid_alice", "artifact_id": "alice_bc_torch"
+      },
+      "collect": {
+        "collector": "rollout", "actor": "teleop",
+        "cfg": { "episodes": 40, "max_steps": 60, "source": "teleop" }
+      },
+      "buffer": { "name": "memory", "params": {} },
+      "train": {
+        "trainer": "bc_torch",
+        "cfg": { "epochs": 120, "lr": 0.01, "hidden": 32, "device": "auto", "out_dir": "runs" }
+      },
+      "policy": { "name": "bc_torch", "params": { "device": "auto" } },
+      "eval": { "evaluator": "winrate", "n": 40 }
+    }
+  }
+}
