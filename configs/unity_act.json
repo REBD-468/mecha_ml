@@ -1,0 +1,49 @@
+{
+  "env": {
+    "name": "unity",
+    "params": {}
+  },
+  "pipeline": {
+    "name": "llm_route",
+    "params": {
+      "manage": {
+        "store": "local",
+        "root": "runs/managed",
+        "dataset_id": "unity_{unity_target}",
+        "artifact_id": "unity_act_{unity_target}"
+      },
+      "collect": {
+        "collector": "rollout",
+        "actor": "teleop",
+        "cfg": {
+          "episodes": 20,
+          "max_steps": 400,
+          "source": "teleop"
+        }
+      },
+      "buffer": {
+        "name": "memory",
+        "params": {}
+      },
+      "train": {
+        "trainer": "act_lerobot",
+        "cfg": {
+          "epochs": 30,
+          "chunk_size": 8,
+          "device": "auto",
+          "out_dir": "runs"
+        }
+      },
+      "policy": {
+        "name": "act_lerobot",
+        "params": {
+          "device": "auto"
+        }
+      },
+      "eval": {
+        "evaluator": "winrate",
+        "n": 10
+      }
+    }
+  }
+}

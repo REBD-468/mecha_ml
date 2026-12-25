@@ -1,0 +1,6 @@
+{
+  "target": "demo",
+  "editor": "",
+  "demo": { "project": "unity_demo", "host": "127.0.0.1", "port": 50101 },
+  "local": { "project": "D:/path/to/your/unity/game", "host": "127.0.0.1", "port": 50101 }
+}

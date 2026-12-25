@@ -35,7 +35,8 @@
 
 ## 结构
 
-见 `README.md` 的“目录”；ML 实现在 `mecha_ml/ml/`，Unity 桥接源码在 `csharp_bridge/`。
+见 `README.md` 的“目录”；ML 实现在 `mecha_ml/ml/`，真实游戏的桥接源码在 `csharp_bridge/`，自带的 Unity demo 在 `unity_demo/`。
+`unity_demo/Assets/Scripts/Core/` 不得引用 UnityEngine（headless 版本与测试要编译它）。
 
 ## 验收脚本
 
@@ -44,6 +45,7 @@
 | `accept_m0.py` | 契约层 | 无 |
 | `accept_m1.py` | 桥接（用 fake_game 代替 Unity） | 无 |
 | `accept_a.py` | 网络版 DataNode（本机回环） | 无 |
+| `accept_unity.py` | Unity 连接：`--target demo` 验自带 demo，`--target local` 验本机游戏接线 | Unity，或 .NET SDK 8+ 跑 `unity_demo/headless` |
 | `accept_act.py` | LeRobot ACT，同时显示是否用上 GPU | torch、lerobot |
 
 ## 提交信息

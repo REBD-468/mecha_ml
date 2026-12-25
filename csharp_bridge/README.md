@@ -21,7 +21,8 @@
    - `ReadReward/ReadDone/ReadInfo`：从战斗状态读胜负/伤害。
    - `TeleopJson()`：接主臂遥操作时返回其映射的 `keys[10]`。
    - `set_mode`：切换控制权三档。
-5. 运行游戏；ML 侧用 `RemoteFightEnv(host, game_port=50101)` 连接。
+5. 运行游戏；ML 侧用 `RemoteFightEnv(host, game_port=50101)` 连接；
+   或在 `unity.local.json` 里设 `"target": "local"`，用 `python accept_unity.py` 检查接线是否完整（见 `../unity_demo/README.md`）。
 
 ## 不开 Unity 的验收（B 类）
 `GameBridge.cs` 的行为由 Python 的 `mecha_ml/tools/fake_game.py`（FakeGame）等价实现，
