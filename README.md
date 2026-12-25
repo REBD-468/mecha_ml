@@ -35,6 +35,18 @@ docs/            C# 桥接协议、数据格式、契约说明
 tests/           端到端冒烟测试
 ```
 
+## 多设备开发（Claude Code）
+Git 仓库是唯一同步渠道。在仓库根目录（本文件所在目录）启动 Claude Code：
+- 开始：自动 `git pull`，输入 `/resume` 查看进度并接着做
+- 结束：输入 `/handoff`，更新 `docs/PROGRESS.md`、跑测试、提交并推送
+
+新设备第一次使用：`git clone` 后在仓库根目录启动即可。约定见 `CLAUDE.md`。
+
 ## 当前状态
-M0 = 契约 + 参考桩 + MockEnv。真实训练（PyTorch/LeRobot）、真实游戏环境（C# 桥接）、
-C++ 提效实现分别在 M1/M2/M4 落地，均**复用本层已冻结的接口**。
+- M0 契约 + 参考桩 + MockEnv：完成。
+- M1 C# 桥接：Python 侧与 `GameBridge.cs` 完成；真 Unity 接线与视觉验收待本地完成。
+- M1.5 网络版 DataNode：完成。
+- M2 真实训练：`bc_linear`、`bc_torch`、`act_lerobot`（LeRobot ACT）完成。
+- M4 C++ 提效实现：未开始。
+
+均**复用 M0 已冻结的接口**，过程记录见 `docs/journal/`。

@@ -16,4 +16,5 @@
 - [M0.md](M0.md) — 契约层
 - [M1.md](M1.md) — Unity C# 桥接 + 真实 FightEnv（B 类：不开 Unity 可验收）
 - [M2.md](M2.md) — 真实训练（B1 纯 Python BC + B2 PyTorch BC）
+- [M2_ACT.md](M2_ACT.md) — B2+ LeRobot ACT 接入（动作分块序列策略）
 - [M1_5.md](M1_5.md) — 网络版 DataNode（A：HTTP，blob+内容寻址+分块）

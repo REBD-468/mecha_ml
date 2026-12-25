@@ -1,0 +1,23 @@
+{
+  "env": { "name": "mock", "params": { "max_steps": 60, "seed": 0 } },
+  "pipeline": {
+    "name": "llm_route",
+    "params": {
+      "manage": {
+        "store": "local", "root": "runs/managed",
+        "dataset_id": "kid_alice", "artifact_id": "alice_act"
+      },
+      "collect": {
+        "collector": "rollout", "actor": "teleop",
+        "cfg": { "episodes": 40, "max_steps": 60, "source": "teleop" }
+      },
+      "buffer": { "name": "memory", "params": {} },
+      "train": {
+        "trainer": "act_lerobot",
+        "cfg": { "epochs": 40, "lr": 0.001, "chunk_size": 8, "device": "auto", "out_dir": "runs" }
+      },
+      "policy": { "name": "act_lerobot", "params": { "device": "auto", "n_action_steps": 1 } },
+      "eval": { "evaluator": "winrate", "n": 40 }
+    }
+  }
+}
