@@ -69,6 +69,8 @@ A 级流程可脱离 Python 运行的根据。M1 落地 Unity 侧组件：`GameB
 - `observation` 字段名与 `FightEnv.observation_space`（Dict）键一一对应，值为 list（与 Box 对齐）。
 - `teleop`：当前主臂遥操作动作（采集/接管用）；`FightEnv.read_teleop()` 返回它。
 - `info.intervened`：该步是否发生人类接管 → 采集器据此把帧 source 记为 `human`。
+- `info.executed_action`：`intervened=true` 时**必填**，长度 10，为该步人类实际执行的按键；
+  采集器存它而不是策略下发的动作，缺少时会报错。
 - 可选 `observation.image`：Base64/共享内存句柄（VLA 用），M2+ 启用。
 
 ## 控制帧（ML → 游戏，回合与模式控制）

@@ -69,7 +69,8 @@
 - `observation` 键与 `FightEnv.observation_space`（Dict）一致，值为 list（与 Box 对齐）。
 - `action` 为 MultiBinary(10)（游戏按键）或 Box 向量（VLA 关节角）——由 `action_space` 决定。
 - **`source`（每帧）**：`model` / `human` / `teleop` / `script`。
-  后训练（DAgger）据此筛「人类纠正帧」；`info.intervened=true` 的帧采集时自动记为 `human`。
+  后训练（DAgger）据此筛「人类纠正帧」；`info.intervened=true` 的帧采集时自动记为 `human`，
+  其 `action` 为人类实际执行的动作（取自 `info.executed_action`）。
 - `info` 承载环境真值（胜负/伤害/KO），奖励函数与评估器可直接取用。
 
 ## 与 LeRobot 的关系

@@ -82,7 +82,7 @@ class LLMRoutePipeline(Pipeline):
 
         # 5) 评估（评估核）
         e = cfg["eval"]
-        evaluator = build("evaluator", e.get("evaluator", "winrate"))
+        evaluator = build("evaluator", e.get("evaluator", "winrate"), **e.get("params", {}))
         metrics = evaluator.evaluate(policy, env, int(e.get("n", 10)))
         results["stages"].append({"stage": "evaluate", "metrics": metrics})
 

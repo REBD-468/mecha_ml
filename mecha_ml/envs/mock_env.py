@@ -83,6 +83,8 @@ class MockFightEnv(FightEnv):
             "ko": bool(self.hp_enemy <= 0 or self.hp_self <= 0),
             "intervened": self._intervened,
         }
+        if self._intervened:
+            info["executed_action"] = list(action)   # 本环境的接管由调用方传入 read_teleop() 的动作实现
         return self._obs(), reward, done, info
 
     def set_control_mode(self, mode: ControlMode) -> None:

@@ -1,7 +1,8 @@
 """参考实现：回合采集器（数据采集核）。
 
 按 cfg 跑若干回合，用 actor 产生动作，逐帧打上 source 标记存进 Episode。
-INTERVENTION 档下，若该步发生人类接管，则该帧 source 记为 HUMAN（供后训练筛选）。
+INTERVENTION 档下，若该步发生人类接管，则该帧 source 记为 HUMAN（供后训练筛选），
+且 action 记为人类**实际执行**的动作（info["executed_action"]），而不是 actor 原本想做的动作。
 """
 
 from __future__ import annotations
@@ -26,11 +27,15 @@ class RolloutCollector(Collector):
             for _ in range(max_steps):
                 action = actor(obs)
                 next_obs, reward, done, info = env.step(action)
-                src = (
-                    Source.HUMAN
-                    if info.get("intervened")
-                    else default_source
-                )
+                src = default_source
+                if info.get("intervened"):
+                    src = Source.HUMAN
+                    if "executed_action" not in info:
+                        # 存 actor 的动作会让后训练学到「被纠正掉的错误」，宁可停下
+                        raise ValueError(
+                            "环境报告了人类接管(intervened)，但 info 里没有 executed_action，"
+                            "无法得知人类实际执行的动作")
+                    action = info["executed_action"]
                 ep.transitions.append(
                     Transition(
                         obs=obs,
